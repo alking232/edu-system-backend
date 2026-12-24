@@ -9,11 +9,6 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Server =>
   webhooks: {
     populateRelations: env.bool('WEBHOOKS_POPULATE_RELATIONS', false),
   },
-  transfer: {
-    remote: {
-      enabled: true,
-    },
-  },
 });
 
 export default config;

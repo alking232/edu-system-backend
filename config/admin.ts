@@ -7,11 +7,11 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
   apiToken: {
     salt: env('API_TOKEN_SALT')!,
   },
-  transfer: {
-    token: {
-      salt: env('TRANSFER_TOKEN_SALT')!,
-    },
+transfer: {
+  token: {
+    salt: env('TRANSFER_TOKEN_SALT'),
   },
+},
   secrets: {
     encryptionKey: env('ENCRYPTION_KEY')!,
   },
