@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "grade",
+  "info": {
+    "singularName": "grade",
+    "pluralName": "grades",
+    "displayName": "Grade"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "grade_point": {
+      "type": "decimal"
+    },
+    "mark_from": {
+      "type": "integer"
+    },
+    "mark_upto": {
+      "type": "integer"
+    },
+    "comment": {
+      "type": "string"
+    }
+  }
+}

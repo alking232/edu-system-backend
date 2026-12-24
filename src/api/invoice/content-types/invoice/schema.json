@@ -1,0 +1,73 @@
+{
+  "kind": "collectionType",
+  "collectionName": "invoices",
+  "info": {
+    "singularName": "invoice",
+    "pluralName": "invoices",
+    "displayName": "Invoice"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "inv_number": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "amount": {
+      "type": "integer",
+      "required": true
+    },
+    "discount": {
+      "type": "integer",
+      "default": 0
+    },
+    "final_amount": {
+      "type": "integer",
+      "required": true
+    },
+    "issue_date": {
+      "type": "date",
+      "required": true
+    },
+    "due_date": {
+      "type": "date",
+      "required": true
+    },
+    "invoice_status": {
+      "type": "enumeration",
+      "enum": [
+        "unpaid",
+        "partial",
+        "paid"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "student": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::student.student",
+      "inversedBy": "invoices"
+    },
+    "invoice_type": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::invoice-type.invoice-type",
+      "inversedBy": "invoices"
+    },
+    "invoice_payments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::invoice-payment.invoice-payment",
+      "mappedBy": "invoice"
+    }
+  }
+}

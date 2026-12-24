@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "educational_stages",
+  "info": {
+    "singularName": "educational-stage",
+    "pluralName": "educational-stages",
+    "displayName": "Educational Stage"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "class_rooms": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::class-room.class-room",
+      "mappedBy": "educational_stage"
+    },
+    "subjects": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::subject.subject",
+      "inversedBy": "stages"
+    }
+  }
+}

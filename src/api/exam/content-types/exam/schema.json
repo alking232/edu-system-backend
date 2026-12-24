@@ -1,0 +1,55 @@
+{
+  "kind": "collectionType",
+  "collectionName": "exam",
+  "info": {
+    "singularName": "exam",
+    "pluralName": "exams",
+    "displayName": "Exam"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "exam_type": {
+      "type": "enumeration",
+      "default": "quiz",
+      "enum": [
+        "midterm",
+        "final",
+        "practical",
+        "quiz"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "exam_date": {
+      "type": "date"
+    },
+    "duration_minutes": {
+      "type": "integer",
+      "default": 60
+    },
+    "max_mark": {
+      "type": "integer",
+      "default": 100
+    },
+    "subject": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::subject.subject",
+      "inversedBy": "exams"
+    },
+    "section": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::section.section",
+      "inversedBy": "exams"
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

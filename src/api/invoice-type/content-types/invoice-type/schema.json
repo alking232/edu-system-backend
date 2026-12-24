@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "invoice_types",
+  "info": {
+    "singularName": "invoice-type",
+    "pluralName": "invoice-types",
+    "displayName": "Invoice Type"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "code": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "default_amount": {
+      "type": "integer",
+      "required": true
+    },
+    "description": {
+      "type": "string"
+    },
+    "is_required": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "academic_year": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::academic-year.academic-year",
+      "inversedBy": "invoice_types"
+    },
+    "invoices": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::invoice.invoice",
+      "mappedBy": "invoice_type"
+    }
+  }
+}

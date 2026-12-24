@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "invoice_payments",
+  "info": {
+    "singularName": "invoice-payment",
+    "pluralName": "invoice-payments",
+    "displayName": "Invoice Payment"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "amount": {
+      "type": "integer",
+      "required": true
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "invoice": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::invoice.invoice",
+      "inversedBy": "invoice_payments"
+    },
+    "payment": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::payment.payment",
+      "inversedBy": "invoice_payments"
+    }
+  }
+}

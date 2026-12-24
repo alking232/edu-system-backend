@@ -1,0 +1,63 @@
+{
+  "kind": "collectionType",
+  "collectionName": "teacher",
+  "info": {
+    "singularName": "teacher",
+    "pluralName": "teachers",
+    "displayName": "Teacher"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "birthday": {
+      "type": "date"
+    },
+    "sex": {
+      "type": "enumeration",
+      "enum": [
+        "male",
+        "female",
+        "other"
+      ]
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "password": {
+      "type": "string"
+    },
+    "address": {
+      "type": "text"
+    },
+    "avatar": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "sections": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::section.section",
+      "mappedBy": "teachers"
+    },
+    "subjects": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::subject.subject",
+      "mappedBy": "teachers"
+    },
+    "class_routines": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::class-routine.class-routine",
+      "mappedBy": "teacher"
+    }
+  }
+}

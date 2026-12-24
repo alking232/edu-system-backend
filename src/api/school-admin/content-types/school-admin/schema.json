@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "admin",
+  "info": {
+    "singularName": "school-admin",
+    "pluralName": "school-admins",
+    "displayName": "system-admins"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "string",
+      "required": true
+    },
+    "password": {
+      "type": "string"
+    },
+    "level": {
+      "type": "enumeration",
+      "enum": [
+        "super_admin",
+        "admin"
+      ]
+    },
+    "phone": {
+      "type": "string"
+    }
+  }
+}
